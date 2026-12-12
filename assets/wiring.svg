@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 500" width="1100" height="500">
+  <title>BE400 · 12 V DC</title>
+  <desc>01 LiFePO4 — FB — 02 BestEn — FL — 03 DC/DC — WAGO — FR to BE400, optional FO to ONT.</desc>
+  <style>
+    text{font:600 21px Arial,sans-serif;fill:#142e41;text-anchor:middle}
+    .h{font-size:25px;font-weight:700}.small{font-size:18px}
+    .pos,.neg,.gap{fill:none;stroke-width:5;stroke:#c33b30;stroke-linejoin:round}
+    .neg{stroke:#1d4660}.gap{stroke:#f4f8fb;stroke-width:15}
+    .box{fill:#fff;stroke:#bbced9;stroke-width:2}
+    .fuse{fill:#fff4df;stroke:#c68419;stroke-width:2}
+    .p{fill:#c33b30}.n{fill:#1d4660}.t{fill:#007770}
+  </style>
+  <rect width="1100" height="500" rx="19" fill="#f4f8fb"/>
+  <rect x="25" y="23" width="181" height="174" rx="12" class="box"/>
+  <rect x="374" y="23" width="236" height="174" rx="12" class="box"/>
+  <rect x="776" y="23" width="298" height="174" rx="12" class="box"/>
+  <text x="116" y="63" class="h t">01 · Ritar</text>
+  <text x="100" y="111">12.8 V</text><text x="100" y="164">20 Ah</text>
+  <text x="180" y="111" class="p h">+</text><text x="180" y="164" class="n h">−</text>
+  <text x="492" y="63" class="h t">02 · BestEn</text>
+  <text x="419" y="111" class="p">BAT+</text><text x="419" y="164" class="n">BAT−</text>
+  <text x="558" y="111" class="p">LOAD+</text><text x="558" y="164" class="n">LOAD−</text>
+  <text x="925" y="63" class="h t">03 · DC/DC</text>
+  <text x="815" y="111" class="p">IN+</text><text x="815" y="164" class="n">IN−</text>
+  <text x="958" y="108" class="h">12 V</text>
+  <text x="901" y="174" class="p">OUT+</text><text x="1017" y="174" class="n">OUT−</text>
+  <path d="M206 104H374 M610 104H776 M901 197V399" class="pos"/>
+  <path d="M206 157H374 M610 157H776 M1017 197V449" class="neg"/>
+  <rect x="227" y="82" width="124" height="44" rx="8" class="fuse"/>
+  <text x="289" y="111">FB · 10 A</text>
+  <rect x="632" y="82" width="121" height="44" rx="8" class="fuse"/>
+  <text x="692" y="111">FL · 5 A</text>
+  <rect x="26" y="241" width="324" height="103" rx="12" class="box"/>
+  <rect x="26" y="372" width="324" height="103" rx="12" class="box" stroke-dasharray="7 5"/>
+  <text x="165" y="286" class="h">BE400</text><text x="165" y="320">12 V · 2.5 A</text>
+  <text x="165" y="418" class="h">ONT*</text><text x="165" y="451">12 V · 0.5 A</text>
+  <text x="321" y="275" class="h p">+</text><text x="321" y="325" class="h n">−</text>
+  <text x="321" y="406" class="h p">+</text><text x="321" y="456" class="h n">−</text>
+  <path d="M350 268H901" class="pos"/><path d="M350 318H1017" class="neg"/>
+  <path d="M350 399H901" class="pos" stroke-dasharray="11 6"/>
+  <path d="M350 449H1017" class="neg" stroke-dasharray="11 6"/>
+  <path d="M901 300V336" class="gap"/><path d="M901 296V340" class="pos"/>
+  <rect x="471" y="246" width="121" height="44" rx="8" class="fuse"/>
+  <text x="531" y="275">FR · 3 A</text>
+  <rect x="471" y="377" width="121" height="44" rx="8" class="fuse"/>
+  <text x="531" y="406">FO · 1 A</text>
+  <rect x="855" y="216" width="91" height="40" rx="7" fill="#ffe3df"/>
+  <rect x="972" y="216" width="91" height="40" rx="7" fill="#daeaf3"/>
+  <text x="901" y="243" class="small p">WAGO +</text>
+  <text x="1017" y="243" class="small n">WAGO −</text>
+  <circle cx="901" cy="268" r="8" class="p"/><circle cx="901" cy="399" r="8" class="p"/>
+  <circle cx="1017" cy="318" r="8" class="n"/><circle cx="1017" cy="449" r="8" class="n"/>
+</svg>

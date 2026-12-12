@@ -1,0 +1,8 @@
+13 parts / 8 nets verified. Jack polarities, series paths and LED returns match.
+6 artwork layers, 26 plated and 4 non-plated holes. 35 um copper on both sides.
+Parts budget UAH 13658.74. Four main modules UAH 10417.72
+The following are estimates, not hardware measurements. 85% energy accessible.
+No ONT: 28.12 W battery draw, 30 Ah = 11.61 h, 20 Ah = 7.74 h. 5 h needs 165.4 Wh nominal.
+Planned: 33.68 W battery draw, 30 Ah = 9.69 h, 20 Ah = 6.46 h. 5 h needs 198.1 Wh nominal.
+Stress: 45.58 W battery draw, 30 Ah = 7.16 h, 20 Ah = 4.77 h. 5 h needs 268.1 Wh nominal.
+30 Ah pack from 20 to 90 percent: 21 Ah / 6 A = 3.5 h minimum, excluding taper.

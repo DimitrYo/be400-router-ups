@@ -1,131 +1,121 @@
-<img src="assets/icon.svg" width="56" height="56" alt="">
+# ДБЖ для TP-Link Archer BE400 (BE6500)
 
-# TP-Link Archer BE400 (BE6500) DC UPS
+**Українська** · [English](README.en.md)
 
-Build the **router-only version first**. It uses a 20 Ah LiFePO₄ battery, a DC UPS with a 6 A charger, a 12 V regulator and two lever connectors. No custom PCB, soldered cell pack, PoE switch or firmware is required. Leave the spare ports empty until you know which optical network terminal (ONT) your provider supplies.
+Почніть із роутера. Для нього достатньо готового акумулятора, ДБЖ і стабілізатора на 12 В. **3D-принтер, власна плата й паяльник не потрібні**, якщо взяти готовий кабель зі штекером та обтискні з’єднання.
 
-The goal is **at least five uninterrupted hours** with the router and a future basic ONT. This design has not been bench-tested. All runtimes and charging times are estimates.
+![Кріплення акумулятора, закритого щитка ДБЖ та окремої коробки 12 В](assets/layout.png)
 
-| Stage | What changes | Estimated parts total | Estimated runtime |
-|---|---|---:|---:|
-| 1. Router only | BE400 drawing 12 W | ₴8,369 | 15.2 h |
-| 2. Add an ONT | A 5 W terminal on its own fused lead | ₴8,531 | 10.9 h |
-| 3. Optional PoE | One 8 W device and a powered switch | ₴10,764 | 6.5 h |
+**01** Акумулятор на полиці · **02** ДБЖ у закритому щитку · **03** Коробка 12 В зі знятою кришкою
 
-These totals cover the backup system and its leads. They exclude the router, ONT, PoE endpoint, delivery, tools and installer labour. The third stage assumes you retain the 20 Ah pack. [Check the upgrade limits](#poe-upgrade-plan) before spending money on PoE.
+[Завантажити 3D-модель для Blender](assets/layout.glb) · [Відкрити схему](assets/wiring.svg)
 
-## Stage 1 shopping list
-
-Ukrainian prices checked on 12 December 2026. The first three product pages showed stock. Small parts are budget allowances unless priced individually. Check delivery, order minimums and the items below before ordering.
-
-| Part | Quantity | Line total |
+| Що працює під час відключення | Вартість ДБЖ з кабелями | Розрахунковий час |
 |---|---:|---:|
-| [BestEn DC UPS 12V 12A Smart, DEPS 289136](https://deps.ua/ua/katalog/power-systems-lightning-protection/48996.html) with selectable 2/4/6 A charging | 1 | ₴1,714.74 |
-| [Ritar R-LFP12.8V20Ah, DEPS 282531](https://deps.ua/ua/katalog/accumulators-batteries/48270.html), 12.8 V, 256 Wh, integrated battery management system (BMS) | 1 | ₴3,837.98 |
-| [8–40 V input to 12 V, 10 A buck-boost converter](https://prom.ua/ua/p2135651137-universalnyj-modul-preobrazovatelstabilizatorkonverter.html), subject to bench checks | 1 | ₴1,259.98 |
-| [WAGO 221-415 five-port lever connectors](https://www.sferaline.ua/p/klema-5-kh-providna-kh-4mm-kv-z-natysknym-vazhelem-wago/), one per polarity | 2 | ₴63.70 |
-| [Covered inline DC fuse holders](https://gs.kh.ua/trymach-zapobizhnyka-standart-vynosnoy-30a) | 3 | ₴186 |
-| [DC fuses and spares](https://e-comps.com.ua/uk/zapobijniki-avtomobilni-standartni/littelfuse/) for battery, load and router branches | 1 set | ₴100 |
-| [M5 rings](https://www.voron.ua/uk/catalog/044929--nakonechnik-rvl2-5-blue) and [insulated mating tabs](https://radiodetali.com.ua/ua/product/klemma-mdd2-250-63x08mm-65768) if required by the battery harness | 2 of each | ₴24 |
-| [Red and black flexible copper wire](https://epicentrk.ua/ua/shop/kabel-i-provod/fs/material-zhyly-mid/marka-pv/), [terminations](https://www.sferaline.ua/c/nakonechnyky-vtulkovi-nshvi/), insulation and labels | 1 set | ₴300 |
-| Router lead rated at least 3 A, matched to the original adapter | 1 | ₴80 |
-| [DC junction box](https://tfx.com.ua/korobk-rozpodilchi/), [strain relief](https://tfx.com.ua/kabjelni-vvod-pg-mg-gjermovvod-saln-k/kabel-nyj-vvid-pg) and mounting hardware | 1 set | ₴203 |
-| [Guarded DIN enclosure with rail](https://allo.ua/ua/raspredelitel-nye-schity-i-shkafy/obschee_kolichestvo_moduley-12_sht/), size chosen by installer | 1 | ₴600 |
-| **Stage 1 total** | | **₴8,369.40** |
+| Роутер, 12 Вт | 8 369 грн | 15,2 год |
+| + Оптичний термінал провайдера (ONT), 5 Вт | 8 531 грн | 10,9 год |
+| + Комутатор і одна PoE-камера, 8 Вт | 10 764 грн | 6,5 год |
 
-### Check compatibility first
+**Мета — щонайменше 5 годин без перезавантажень.** Це проєкт. Реальну збірку ще не випробувано. Доступ до інтернету також залежить від резервного живлення у провайдера.
 
-- **Router.** [TP-Link specifies 12 V DC, 2.5 A](https://www.tp-link.com/de/home-networking/wifi-router/archer-be400/). Read the label on your unit and measure the original plug's outside diameter, centre pin, insertion length and polarity. [5.5 × 2.1 mm](https://voron.ua/uk/catalog/046310--shteker-pitaniya-5521mm-l14mm-metal-zhivlennyagtran) and [5.5 × 2.5 mm](https://www.voron.ua/uk/catalog/038966--shteker-pitaniya-5525mm-l14mm-hm-070-metal) are examples to compare. Fit and current ratings remain unverified. Keep the original adapter intact for fallback.
-- **Battery and charger.** Check the label for 20 Ah and 256 Wh. One DEPS bullet incorrectly says 153.6 Wh. The [Ritar datasheet](https://deps.ua/downloads/Documentation/Ritar/R-LFP12.8V20Ah/Ritar_R-LFP12.8V20Ah_Datasheet_EN.pdf) gives 256 Wh, a 10 A recommended charge current, 14.6 V charging and an 11.2 V discharge endpoint. Confirm that this pack revision accepts the BestEn's **14.4 V** charging and standby behaviour. Confirm the supplied F2 harness can mate with insulated adapters to the M5 battery studs. If these checks fail, pause the purchase.
-- **Regulator.** The BestEn output can reach 14.4 V and the battery can fall below 12 V. The converter must both step down and step up. Its 10 A rating leaves capacity for an upgrade. The generic listing does not establish continuous output, ripple or independent overvoltage protection. Require documented protection and verify the unit before using it. **Never connect the BE400 directly to BAT or LOAD.**
+## 1. Що купити в Україні
 
-## Wiring and assembly
+| [01 · Ritar](https://deps.ua/ua/katalog/accumulators-batteries/48270.html) | [02 · BestEn](https://deps.ua/ua/katalog/power-systems-lightning-protection/48996.html) | [03 · DC/DC](https://prom.ua/ua/p2135651137-universalnyj-modul-preobrazovatelstabilizatorkonverter.html) | [03 · WAGO](https://www.sferaline.ua/p/klema-5-kh-providna-kh-4mm-kv-z-natysknym-vazhelem-wago/) |
+|:---:|:---:|:---:|:---:|
+| [<img src="https://deps.ua/components/com_jshopping/files/img_products/wm_MzMwMzg_48270_1731673236983715124.jpg.webp" alt="Ritar 20 Ah" width="154">](https://deps.ua/ua/katalog/accumulators-batteries/48270.html) | [<img src="https://deps.ua/components/com_jshopping/files/img_products/wm_MzU2NTY_48996_1784122857103.png.webp" alt="BestEn DC UPS" width="154">](https://deps.ua/ua/katalog/power-systems-lightning-protection/48996.html) | [<img src="https://images.prom.ua/3539466730_w700_h500_universalnyj-modul-preobrazovatelstabilizatorkonverter.jpg" alt="DC/DC 12 V" width="154">](https://prom.ua/ua/p2135651137-universalnyj-modul-preobrazovatelstabilizatorkonverter.html) | [<img src="https://www.sferaline.ua/image/catalog/products/elektromontazhne-ustatkuvannya/4185/klema-5-kh-providna-kh-4mm-kv-z-natysknym-vazhelem-wago-v2.jpg" alt="WAGO 221-415" width="154">](https://www.sferaline.ua/p/klema-5-kh-providna-kh-4mm-kv-z-natysknym-vazhelem-wago/) |
+| LiFePO₄ з BMS, 12,8 В, 20 А·год | DC UPS 12V 12A Smart, заряд до 6 А | 8–40 → 12 В, заявлено 10 А | 2 клеми 221-415 |
+| 3 837,98 грн | 1 714,74 грн | 1 259,98 грн | 63,70 грн |
+
+Фото з карток DEPS, Prom.ua і Sferaline. Назви ведуть до продавців. Ще **1 493 грн** закладено на захист, проводи й корпуси.
+
+<details>
+<summary><strong>Повний список дрібних деталей і корпусів</strong></summary>
+
+| Що потрібно | Бюджет |
+|---|---:|
+| 3 [закриті тримачі запобіжників](https://gs.kh.ua/trymach-zapobizhnyka-standart-vynosnoy-30a) | 186 грн |
+| [Запобіжники постійного струму](https://e-comps.com.ua/uk/zapobijniki-avtomobilni-standartni/littelfuse/) FB, FL, FR і запасні | 100 грн |
+| 2 [кільцеві наконечники M5](https://www.voron.ua/uk/catalog/044929--nakonechnik-rvl2-5-blue) і 2 [ізольовані штекери](https://radiodetali.com.ua/ua/product/klemma-mdd2-250-63x08mm-65768) під роз’єми F2, якщо потрібні | 24 грн |
+| Червоний і чорний [мідний провід](https://epicentrk.ua/ua/shop/kabel-i-provod/fs/material-zhyly-mid/marka-pv/), [наконечники](https://www.sferaline.ua/c/nakonechnyky-vtulkovi-nshvi/), термоусадка, стяжки, маркування | 300 грн |
+| Готовий кабель живлення роутера зі штекером, від 3 А | 80 грн |
+| [Коробка для 12 В](https://tfx.com.ua/korobk-rozpodilchi/), [кабельні вводи](https://tfx.com.ua/kabjelni-vvod-pg-mg-gjermovvod-saln-k/kabel-nyj-vvid-pg), кріплення | 203 грн |
+| [Закритий щиток із DIN-рейкою](https://allo.ua/ua/raspredelitel-nye-schity-i-shkafy/obschee_kolichestvo_moduley-12_sht/) за розміром ДБЖ | 600 грн |
+
+Ціни орієнтовні станом на 12.12.2026. Разом **8 369,40 грн**. Роутер, ONT, камера, доставка, інструменти, робота електрика й додаткове обладнання для мережі 230 В оплачуються окремо. Модель передбачає, що вже є міцна полиця та основа для кріплення.
+
+</details>
+
+### Три перевірки до замовлення
+
+1. **Роутер.** [TP-Link вказує 12 В, 2,5 А](https://www.tp-link.com/de/home-networking/wifi-router/archer-be400/). Звірте з етикеткою свого пристрою. Виміряйте зовнішній і внутрішній діаметри та довжину штекера, перевірте полярність. [5,5 × 2,1 мм](https://voron.ua/uk/catalog/046310--shteker-pitaniya-5521mm-l14mm-metal-zhivlennyagtran) і [5,5 × 2,5 мм](https://www.voron.ua/uk/catalog/038966--shteker-pitaniya-5525mm-l14mm-hm-070-metal) — приклади для порівняння. Збережіть штатний адаптер цілим.
+2. **Заряд.** У [паспорті Ritar](https://deps.ua/downloads/Documentation/Ritar/R-LFP12.8V20Ah/Ritar_R-LFP12.8V20Ah_Datasheet_EN.pdf) зазначено 256 Вт·год і заряд до 14,6 В. BestEn у режимі LiFePO₄ дає 14,4 В. До покупки отримайте підтвердження, що саме ця версія акумулятора допускає такий заряд і тривалу роботу з цим ДБЖ. Уточніть сумісність роз’ємів F2 і клем M5.
+3. **Стабілізатор.** Потрібен перетворювач, який підвищує й знижує напругу. Попросіть документацію на тривалий струм і захист виходу від перенапруги. Якщо продавець не підтвердить характеристики, оберіть іншу модель. **Напряму від BAT або LOAD роутер підключати не можна.**
+
+## 2. Інструменти й місце
+
+| Завдання | Що знадобиться |
+|---|---|
+| Підготувати місце | Рулетка, штангенциркуль для штекера, маркер, етикетки, викрутки, за потреби дриль і кріплення під матеріал стіни |
+| Зібрати кабелі 12 В | Захисні окуляри, бокорізи, стрипер, кримпер з матрицею під наконечники, ізольований інструмент, засіб для усадки трубок |
+| Перевірити вдома | Мультиметр, за можливості DC-ватметр з підрахунком Вт·год, ноутбук для перевірки зв’язку |
+| Доручити електрику | Монтаж і захист 230 В, підбір запобіжників, перевірка під навантаженням. Для випробувань потрібні лабораторний блок живлення з обмеженням струму, електронне навантаження, осцилограф і термометр |
+
+**Якщо немає кримпера**, замовте готові проводи з обтиснутими наконечниками. Для однієї збірки вимірювальне обладнання можна позичити або замовити перевірку в майстерні.
+
+**Як розставити.** Поставте акумулятор на міцну полицю, зафіксуйте від зсуву, закрийте клеми. Поруч закріпіть щиток і окрему вентильовану коробку 12 В. Залиште місце для охолодження, вигину проводів і заміни запобіжників. До свердління приміряйте всі деталі разом із кришками.
+
+**3D-модель** показує розташування вузлів. Завантажте файл через **Download raw file** і відкрийте в Blender через **File → Import → glTF 2.0**. Габарити корпусів і положення клем умовні. Для монтажу звіртеся з реальними виробами. Друкувати можна хіба що бирки для кабелів. Для щитка, ізоляції та кріплення акумулятора використовуйте готові вироби.
+
+## 3. Як підключити
 
 > [!WARNING]
-> Have a qualified electrician install the 230 V supply in a suitable guarded DIN enclosure with isolation, protection and earthing as required. The diagram covers the DC side only. Isolate AC and disconnect the battery before modifying any wiring. The battery remains live during a blackout.
+> Монтаж 230 В у закритому щитку має виконати кваліфікований електрик. Перед зміною проводки відключіть мережу й акумулятор. Навіть під час відключення світла клеми акумулятора під напругою.
 
-```text
-Ritar 20 Ah                       BestEn 12 A Smart
-  +  -------- FB 10 A ----------- BAT+     LOAD+ ---- FL 5 A ---- regulator IN+
-  -  --------------------------- BAT-     LOAD- ---------------- regulator IN-
+![Схема постійного струму з окремими запобіжниками та клемами для плюса й мінуса](assets/wiring.svg)
 
-Regulator OUT+ 12 V ---- [WAGO A  +12 V] ---- FR 3 A ---- router positive
-Regulator OUT-      ---- [WAGO B  return] --------------- router negative
+Пунктиром позначено майбутній ONT. Суцільні лінії показують базову збірку. Назви BAT, LOAD, IN та OUT позначають функції. Реальні контакти визначайте за інструкцією кожного пристрою.
 
-Stage 2 only
-WAGO A spare port --------------------------- FO 1 A ---- ONT positive
-WAGO B spare port --------------------------------------- ONT negative
-```
+1. **Підготуйте проводи.** Вийміть запобіжники. Відміряйте короткі пари проводів, бажано до 0,5 м в один бік. Початковий орієнтир — 2,5 мм² для акумулятора й входу DC/DC, 1,5 мм² для вихідних ліній. Електрик має перевірити переріз, допустимий струм і падіння напруги.
+2. **Зберіть кабелі окремо.** Спочатку протягніть їх через вводи. Зачистьте за міткою на клемі, обтисніть відповідні наконечники, перевірте легким потягуванням. На від’єднаних кабелях перевірте цілісність жил і відсутність замикання між ними.
+3. **Підготуйте лінію акумулятора.** Плюс іде через FB до BAT+, мінус до BAT−. [Розмістіть FB якомога ближче до плюса акумулятора](https://www.victronenergy.com/media/pg/Lithium_SuperPack_NG/en/installation.html). Поки що залиште акумулятор від’єднаним.
+4. **Підключіть вхід DC/DC.** Від LOAD+ через FL біля ДБЖ до IN+, від LOAD− до IN−. Звірте маркування на перетворювачі. Колір проводу сам по собі не визначає його функцію.
+5. **Розведіть вихід 12 В.** OUT+ заведіть на одну [WAGO](https://www.wago.com/global/installation-terminal-blocks-and-connectors/splicing-connector-with-levers/p/221-415), OUT− на іншу. Усі порти однієї клеми з’єднані між собою. Від плюсової клеми через FR проведіть плюс до кабелю роутера, від мінусової — мінус. Закрийте вільні важелі. Роутер поки не підключайте.
+6. **Перевірте захист.** Номінали FB 10 А, FL 5 А і FR 3 А на схемі попередні. Електрик має перевірити тримачі, допустиму напругу DC, здатність запобіжників розірвати струм короткого замикання, пускові струми й обмеження перетворювача. Не ставте більший запобіжник, якщо попередній спрацював.
+7. **Перший запуск.** Після перевірки полярності електрик встановлює погоджені запобіжники, підключає джерела в порядку з інструкції та перевіряє налаштування LiFePO₄, 14,4 В, 6 А. Не заряджайте акумулятор за температури нижче 0 °C.
 
-The BAT pair carries current in both directions during charging and backup. **Each [WAGO connector](https://www.wago.com/global/installation-terminal-blocks-and-connectors/splicing-connector-with-levers/p/221-415) joins all its ports together.** Keep positive and return in separate connectors. Label the two bodies before inserting any conductor. Each output has its own positive fuse. Leave unused ports closed with no exposed wires.
+## 4. Як перевірити
 
-1. **Prepare the enclosure.** Secure the battery separately and cover its terminals. Provide ventilation for the regulator and UPS. Keep DC wiring physically separate from mains. Use short flexible copper pairs, preferably under 0.5 m one way. Start with 2.5 mm² for the battery and supply and 1.5 mm² for the device leads. Check cable ratings, termination sizes and voltage drop.
-2. **Have the installer prepare protection.** FB, FL, FR and FO are preliminary fuse selections. Fit FB as close to battery positive as practical, FL at LOAD+, and branch fuses at WAGO A. Verify DC voltage and interrupt ratings against available fault current, cable size, inrush and converter current limiting. The generic holders need verification too. See [battery fuse placement guidance](https://www.victronenergy.com/media/pg/Lithium_SuperPack_NG/en/installation.html). Do not increase a fuse rating to solve a trip.
-3. **Prepare the DC leads with all sources isolated.** Leave fuses out. With the cables disconnected from the modules, test each conductor for continuity and check for shorts between positive and return. Connect the regulator's input pair to the protected LOAD output and its output pair to A and B. Run the router lead through FR as drawn. Do not bridge converter input and output returns unless the manufacturer specifies it.
-4. **Commission the supply.** Keep the router disconnected. Have the installer check polarity, fit the verified fuses and follow the manufacturer's connection sequence for the battery and mains. Confirm the LiFePO₄ setting, 14.4 V and 6 A before charging. The 12 A designation is the supply rating. Maximum selectable battery charge current is 6 A. Never charge below 0 °C.
-5. **Test with a dummy load first.** Follow the checks below. Only connect the router after voltage, polarity and transfer tests pass. Disconnect the original adapter before connecting the UPS lead. To revert, remove the UPS lead before reconnecting the original adapter.
+- [ ] **До підключення роутера.** Електрик перевіряє стабілізатор під тестовим навантаженням, нагрів і перехід на батарею. Лише після успішної перевірки від’єднайте штатний адаптер і підключіть новий кабель.
+- [ ] **Перемикання.** На ноутбуці у Windows виконайте `ipconfig`, знайдіть адресу основного шлюзу й запустіть `ping -t АДРЕСА_ШЛЮЗУ`. Десять разів вимкніть і поверніть живлення штатним вимикачем закритого щитка. Перевірте час роботи роутера після кожного перемикання. Зупиніть ping через Ctrl+C.
+- [ ] **Автономність.** Зарядіть акумулятор і працюйте як зазвичай 5–6 годин без мережі. Запишіть час, витрачені Вт·год і кількість перезавантажень. Для імітації ONT попросіть майстра підключити окреме захищене навантаження 5 Вт. Критерій успіху — щонайменше 5 годин без перезавантажень.
+- [ ] **Відновлення.** Поверніть живлення. Переконайтеся, що заряд почався автоматично, і заміряйте час до відновлення заряду з увімкненим роутером. Якщо є запах, перегрів або збої, припиніть тест і зверніться до електрика.
 
-## Commissioning checklist
+<details>
+<summary>Перевірки для майстерні та розрахунок часу</summary>
 
-Use a multimeter, a DC watt-hour meter and a suitable electronic load. Have the installer use a current-limited bench supply and oscilloscope for regulator and transient tests. The voltage range below is a conservative project target. Respect tighter equipment limits.
+- Перевірити DC/DC за вхідних 11,2 / 12 / 12,8 / 14,4 В. Виміряти напругу й полярність на штекері, пульсації та стрибки при запуску і зміні навантаження до 2,5 А. Проєктна ціль — 11,7–12,3 В. Дотримуватися жорсткіших обмежень виробника, якщо вони є.
+- Провести годинний тест нагріву в закритих корпусах. Перевірити клеми, проводи, тримачі та перетворювач. Перевірити перемикання за часткового заряду. Відновлення після відсічення перевіряти на стенді без глибокого розряду акумулятора.
+- [TP-Link наводить 9,1 Вт у режимі очікування](https://www.tp-link.com/us/landing/tp-link-sne-energy-information-2025/). У розрахунку закладено 12 Вт під час роботи. Доступна енергія — 256 × 0,85 = 217,6 Вт·год. Потужність від батареї — сума навантажень 12 В / 0,90 + 1 Вт на ДБЖ. Для PoE додайте до суми 3 Вт на комутатор і потужність камери / 0,85.
+- Роутер з ONT споживатимуть орієнтовно 19,9 Вт від батареї. За 5 годин це близько 99 Вт·год. За фактичного струму в акумулятор 6 А на компенсацію потрібно приблизно 1,3 год плюс втрати й завершальна фаза заряду. Від 20% до 90% — щонайменше 2 год 20 хв за 6 А або 7 год за 2 А.
 
-- [ ] **Regulation.** Test the converter separately at 11.2, 12.0, 12.8 and 14.4 V input. Check startup, ripple and load steps up to 2.5 A at the router plug. Target 11.7–12.3 V with correct polarity. Reject any dropout, unsafe spikes or excessive heat.
-- [ ] **Temperature.** Run a one-hour dummy-load test with the enclosure in its installed position. Inspect the regulator, connectors, fuses and leads against their temperature ratings.
-- [ ] **Switchover.** Cycle AC off and on ten times using the enclosed supply's normal isolation control. Test once with a partly discharged pack. Verify uninterrupted output, then repeat with the router. Check uptime and continuous pings to the local gateway. Do not assume a specific changeover time.
-- [ ] **Endurance.** Start full, run normal network traffic and log battery Wh and uptime for six hours. Simulate the future ONT with a separately fused 5 W load, about 0.42 A at 12 V. Pass only after five hours with no resets. Internet service also depends on the provider's upstream backup.
-- [ ] **Recovery.** Restore mains, verify automatic recovery and measure actual net battery current and time to refill while the router runs. Test low-voltage recovery with the installer's simulator or the manufacturer's procedure. Avoid intentionally deep-discharging the battery.
+</details>
 
-| Test record | Measured value |
-|---|---|
-| Plug dimensions, polarity, minimum and maximum voltage | |
-| Uptime after ten transfer cycles | |
-| Battery Wh after five hours and observed resets | |
-| Highest temperature and location | |
-| Net charge current and time to restore the used energy | |
+## 5. Що додати згодом
 
-## Stage 2 · Add the ONT
+**ONT · +162 грн.** Дочекайтеся термінала провайдера. Для моделі на 12 В, 0,5 А додайте окремий кабель із відповідним штекером, тримач і погоджений запобіжник FO (орієнтовно 1 А). Підключайте за пунктиром на знеструмленій схемі. Перевірте полярність. Кабель Ethernet від ONT підключіть до WAN роутера. Для 5 або 9 В потрібен окремий перетворювач.
 
-Wait for the ISP's actual device. For a **12 V, 0.5 A** optical terminal, budget ₴62 for a holder, ₴20 for its 1 A fuse and ₴80 for a matching lead. With both sources isolated, connect the optional FO branch in the diagram. Verify voltage and plug polarity before connection. Connect ONT Ethernet directly to the Archer WAN port and repeat the tests.
+**PoE · +2 233 грн.** Для камери на 8 Вт підійде активний комутатор [SEVEN PS204D-12V](https://seven-systems.ua/merezheve-obladnannia-ta-poe-ua/oblachno-upravlyaemyy-6-portovyy-poe-kommutator-seven-ps204d-12v-cloud-poe-4-up-2) за 1 871 грн. Решта 362 грн — тримач, запобіжники, кабель живлення й [патч-корди](https://net-server.com.ua/patch-kordy-utp/). Він підтримує IEEE 802.3af/at, але обмежений **100 Мбіт/с**. Для швидкої точки доступу оберіть модель з портами 1 або 2,5 Гбіт/с.
 
-If the terminal needs 5 V or 9 V, give it its own correctly rated regulator. For a larger 12 V terminal, recalculate fuse, leads and load before adding it. Never assume the ONT and router use the same connector.
+1. SEVEN потребує джерела 12 В, 5 А. До монтажу перерахуйте захист FL і нової гілки, перевірте максимальне навантаження, запуск на розрядженій батареї та одночасний заряд. Базова схема не розрахована на всю потужність комутатора.
+2. Знеструмте систему. Підключіть комутатор окремою парою від двох WAGO із запобіжником на плюсі. З’єднайте LAN роутера з непідживлюваним портом Uplink, а камеру з портом PoE. Не подавайте пасивне PoE на Archer.
+3. Після кожної зміни повторіть тести. Для камери увімкніть нічне підсвічування. За тривалого навантаження 17 Вт на роутер, 6 Вт на ONT і 12 Вт на камеру очікуйте **4,8 год**. Для цілі у 5 годин розгляньте заміну на [Ritar 30 А·год](https://mar.net.ua/ua/p2613172648-lifepo4-akkumulyator-ritar.html) із [наконечниками M6](https://voron.ua/catalog/023406--nakonechnik_rv2-6) за приблизно 5 584 грн разом. Прогноз — 7,2 год. Повторно перевірте заряд, захист і кріплення. Не з’єднуйте різні акумулятори паралельно.
 
-## Runtime and recharge
+<details>
+<summary>Українські відео про подібні збірки</summary>
 
-[TP-Link reports 9.1 W at idle](https://www.tp-link.com/us/landing/tp-link-sne-energy-information-2025/). The model assumes 12 W in normal use and reserves capacity for higher consumption. The router adapter's 30 W rating is a sizing limit.
+- Іван RIO — [монтаж](https://www.youtube.com/watch?v=M09RYO-aPhc&t=125s), [перевірка нагріву](https://www.youtube.com/watch?v=M09RYO-aPhc&t=830s), [вибір зарядного пристрою](https://www.youtube.com/watch?v=WIUUhlpKOao&t=114s) і [LiFePO₄](https://www.youtube.com/watch?v=KHaZNwg57pw&t=185s).
+- Галік Продакшин — [живлення малих навантажень від USB](https://www.youtube.com/watch?v=DVpP-Chsml0).
 
-```text
-Usable energy    = 12.8 V × 20 Ah × 85% = 217.6 Wh when new
-Switch input W   = 0 without PoE, otherwise 3 W + endpoint W / 0.85
-Battery draw     = (router W + ONT W + optional switch input W) / 0.90 + 1 W
-Estimated hours  = usable energy / battery draw
-```
+Орієнтири за описами й розділами відео. Модуль на 15 Вт із прикладу не покриває повний номінал блока живлення BE400.
 
-The 85% usable fraction, 90% conversion efficiency and 1 W UPS overhead are assumptions. The router and basic ONT together draw an estimated 19.9 W from the battery. A five-hour outage consumes about 99 Wh. At a measured 6 A net charge current, replacing that energy takes about **1.3 hours of bulk charging**, plus losses and taper. Charging from 20% to 90% needs at least 2.3 hours at 6 A versus 7 hours at 2 A.
-
-For five hours, keep average battery-side power below **43.5 W** with a new pack or **34.8 W** at 80% battery health. Measure in the battery lead while mains is off. A USB disk or busy Wi-Fi can materially change the result.
-
-## PoE upgrade plan
-
-**Decide after measuring the installed system.** Keep the battery, UPS, regulator and both connectors if they pass the new load tests. The first decision is the endpoint's required PoE standard, peak watts and data rate.
-
-1. **Choose the switch.** For one small 8 W camera, the [SEVEN PS204D-12V](https://seven-systems.ua/merezheve-obladnannia-ta-poe-ua/oblachno-upravlyaemyy-6-portovyy-poe-kommutator-seven-ps204d-12v-cloud-poe-4-up-2) was listed at ₴1,871. It provides active IEEE 802.3af/at power. Its detailed specs list **100 Mb/s** on both uplinks and powered ports. For a fast access point, choose a DC-powered active injector or switch with the required gigabit or 2.5 Gb/s speed instead. An AC-only injector cannot use this 12 V rail.
-2. **Check power before adding a branch.** SEVEN calls for a 12 V, 5 A supply. Have the installer verify the regulator at low battery voltage, simultaneous charging, the combined load, FL protection, connector ratings and startup current. The original 5 A input fuse was sized for the first stages. Redesign that branch if needed. Do not assume the full switch PoE budget is available.
-3. **Connect only after isolation.** Run a new fused pair from A and B to the switch's 12 V DC input. A preliminary 5 A branch fuse and a lead rated at least 5 A need confirmation. Connect a router LAN port to the switch's unpowered uplink, then a powered port to the compatible endpoint. Keep the ONT on WAN. Never apply passive PoE to the Archer.
-4. **Retest under maximum expected activity.** Include camera night lighting or busy access-point traffic. Repeat the outage, thermal and recharge tests. Record battery Wh and verify that the PoE link survives each transition.
-
-Allow **₴2,233 extra** for the SEVEN switch, ₴62 holder, ₴40 fuses, ₴130 lead and ₴130 short copper [patch cables](https://net-server.com.ua/patch-kordy-utp/). Reuse suitable cables. Extra wiring changes or long runs cost more.
-
-| Combined loads with PoE | Battery draw | 20 Ah new | 30 Ah new |
-|---|---:|---:|---:|
-| 12 W router + 5 W ONT + 8 W endpoint | 33.7 W | 6.5 h | 9.7 h |
-| 17 W router + 6 W ONT + 12 W endpoint | 45.6 W | 4.8 h | 7.2 h |
-
-These estimates include 3 W switch overhead and 85% PoE efficiency. At 80% battery health the lighter case gives just 5.2 hours on 20 Ah. If peak use is sustained or the five-hour test fails, consider the [Ritar 30 Ah pack](https://mar.net.ua/ua/p2613172648-lifepo4-akkumulyator-ritar.html) at ₴5,572 and [M6 rings](https://voron.ua/catalog/023406--nakonechnik_rv2-6). Check the case, protection and charging profile again. Replace the pack. Do not parallel different capacities. The upgrade costs about ₴5,584 if you already bought the 20 Ah battery. For a new build the price difference between the packs is about ₴1,734.
-
-## Ukrainian DIY references
-
-- [Іван RIO, wiring overview at 02:05](https://www.youtube.com/watch?v=M09RYO-aPhc&t=125s) and [one-hour heat check](https://www.youtube.com/watch?v=M09RYO-aPhc&t=830s). The compact layout and temperature check are useful. The listed 15 W module is undersized for the BE400's full rating.
-- [Іван RIO, charger selection](https://www.youtube.com/watch?v=WIUUhlpKOao&t=114s) and [LiFePO₄ compatibility](https://www.youtube.com/watch?v=KHaZNwg57pw&t=185s). This build uses a complete protected pack and a dedicated lithium charge setting.
-- [Галік Продакшин, USB boost approach](https://www.youtube.com/watch?v=DVpP-Chsml0). A reference for small loads. Check power limits before reusing USB hardware.
-
-The reference notes use public descriptions, parts lists and chapters. The runtime figures above come from the stated model and still require testing.
+</details>
