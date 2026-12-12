@@ -1,0 +1,23 @@
+Group,Позиція,Item,Qty,Unit_min_UAH,Unit_max_UAH,Total_min_UAH,Total_max_UAH,Basis,Source,Reference,Delivery_UAH
+BASE,"Ritar R-LFP12.8V20Ah, 256 Вт·год","Ritar R-LFP12.8V20Ah, 256 Wh",1,3837.98,3837.98,3837.98,3837.98,Ціна / Listing,https://deps.ua/ua/katalog/accumulators-batteries/48270.html,https://deps.ua/downloads/Documentation/Ritar/R-LFP12.8V20Ah/Ritar_R-LFP12.8V20Ah_Datasheet_EN.pdf,170
+BASE,"BestEn DC UPS 12V 12A Smart, заряд до 6 А","BestEn DC UPS 12V 12A Smart, up to 6 A charging",1,1714.74,1714.74,1714.74,1714.74,Ціна / Listing,https://deps.ua/ua/katalog/power-systems-lightning-protection/48996.html,,0
+BASE,"Стабілізатор 8–40 → 12 В, заявлено 10 А","Regulator 8–40 to 12 V, advertised 10 A",1,1259.98,1259.98,1259.98,1259.98,Ціна / Listing,https://prom.ua/ua/p2135651137-universalnyj-modul-preobrazovatelstabilizatorkonverter.html,,100
+BASE,"WAGO 221-415, окремі плюс і мінус","WAGO 221-415, separate positive and negative",2,31.85,31.85,63.70,63.70,Ціна / Listing,https://www.sferaline.ua/p/klema-5-kh-providna-kh-4mm-kv-z-natysknym-vazhelem-wago/,https://www.wago.com/global/installation-terminal-blocks-and-connectors/splicing-connector-with-levers/p/221-415,0
+BASE,"Тримачі FB, FL, FR","FB, FL, FR fuse holders",3,62.00,62.00,186.00,186.00,Оцінка / Estimate,https://gs.kh.ua/trymach-zapobizhnyka-standart-vynosnoy-30a,,0
+BASE,"Запобіжники FB, FL, FR та запасні, набір","FB, FL, FR fuses and spares, set",1,100.00,100.00,100.00,100.00,Оцінка / Estimate,https://e-comps.com.ua/uk/zapobijniki-avtomobilni-standartni/littelfuse/,,0
+BASE,"Два кільця М5 і дві ізольовані клеми до F2, набір","Two M5 rings and two insulated mating tabs for F2, set",1,24.00,24.00,24.00,24.00,Оцінка / Estimate,https://www.voron.ua/uk/catalog/044929--nakonechnik-rvl2-5-blue,https://radiodetali.com.ua/ua/product/klemma-mdd2-250-63x08mm-65768,0
+BASE,"Проводи, наконечники, стяжки, термоусадка й маркування, набір","Wire, terminals, ties, heat shrink and labels, set",1,300.00,300.00,300.00,300.00,Оцінка / Estimate,https://epicentrk.ua/ua/shop/kabel-i-provod/fs/material-zhyly-mid/marka-pv/,https://www.sferaline.ua/c/nakonechnyky-vtulkovi-nshvi/,0
+BASE,"Кабель ROUTER від 3 А, штекери за замірами","ROUTER lead rated at least 3 A, match plugs to measurements",1,80.00,80.00,80.00,80.00,Оцінка / Estimate,,,0
+BASE,DC-бокс із вводами і кріпленням,DC box with glands and hardware,1,203.00,203.00,203.00,203.00,Оцінка / Estimate,https://tfx.com.ua/korobk-rozpodilchi/,https://tfx.com.ua/kabjelni-vvod-pg-mg-gjermovvod-saln-k/kabel-nyj-vvid-pg,0
+BASE,Захищений щиток із DIN-рейкою,Guarded enclosure with DIN rail,1,600.00,600.00,600.00,600.00,Оцінка / Estimate,https://allo.ua/ua/raspredelitel-nye-schity-i-shkafy/obschee_kolichestvo_moduley-12_sht/,,0
+DESK,Гнутий сталевий корпус із фарбуванням,Folded steel cabinet and finish,1,1500.00,2700.00,1500.00,2700.00,Оцінка / Estimate,https://craft-electronics.com.ua/ua/p946521703-izgotovlenie-metallicheskih-korpusov.html,,0
+DESK,"Гнізда для панелі, два в запасі до модернізації","Panel jacks, two held as spares for upgrades",3,25.00,25.00,75.00,75.00,Ціна / Listing,https://rozetka.com.ua/ua/616306184/p616306184/,,0
+DESK,"Вставка, додаткові вводи, кріплення й захисні перемички, набір","Insert, extra glands, mounting and bonding hardware, set",1,425.00,725.00,425.00,725.00,Оцінка / Estimate,,,0
+ONT,Тримач FO,FO fuse holder,1,62.00,62.00,62.00,62.00,Оцінка / Estimate,https://gs.kh.ua/trymach-zapobizhnyka-standart-vynosnoy-30a,,0
+ONT,Запобіжник FO,FO fuse,1,20.00,20.00,20.00,20.00,Оцінка / Estimate,https://e-comps.com.ua/uk/zapobijniki-avtomobilni-standartni/littelfuse/,,0
+ONT,Кабель до ONT 12 В за замірами,"Lead for 12 V ONT, match plug to measurements",1,80.00,80.00,80.00,80.00,Оцінка / Estimate,,,0
+POE,Зовнішній комутатор SEVEN PS204D-12V,External SEVEN PS204D-12V switch,1,1871.00,1871.00,1871.00,1871.00,Ціна / Listing,https://seven-systems.ua/merezheve-obladnannia-ta-poe-ua/oblachno-upravlyaemyy-6-portovyy-poe-kommutator-seven-ps204d-12v-cloud-poe-4-up-2,,100
+POE,Тримач запобіжника AUX,AUX fuse holder,1,62.00,62.00,62.00,62.00,Оцінка / Estimate,https://gs.kh.ua/trymach-zapobizhnyka-standart-vynosnoy-30a,,0
+POE,"Запобіжники AUX, набір","AUX fuses, set",1,40.00,40.00,40.00,40.00,Оцінка / Estimate,https://e-comps.com.ua/uk/zapobijniki-avtomobilni-standartni/littelfuse/,,0
+POE,Кабель AUX за номіналом комутатора,AUX lead rated for switch input,1,130.00,130.00,130.00,130.00,Оцінка / Estimate,,,0
+POE,"Короткі мідні патч-корди, набір","Short copper patch leads, set",1,130.00,130.00,130.00,130.00,Оцінка / Estimate,https://net-server.com.ua/patch-kordy-utp/,,0

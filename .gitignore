@@ -1,0 +1,9 @@
+# Local publication drafts
+/announcement/
+
+# Python and CAD working files
+__pycache__/
+*.py[cod]
+.venv/
+*.blend[0-9]*
+*.FCStd[0-9]*

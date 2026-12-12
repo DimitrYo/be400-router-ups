@@ -38,25 +38,36 @@ For up to one metre, try fitting a 2 × 0.75 mm² pair. At two metres and 12.00 
 
 ## 3. Accept the completed unit
 
+**Run two distinct tests.** Use a brief 36 W check to assess P1 and P2 together. Run the five-hour test at the actual working load. At a continuous 36 W, the model predicts 2.7 hours for 10 Ah and 3.9 hours for 15 Ah.
+
 1. **Workshop.** Check polarity at each plug before attaching devices. Use electronic loads to test P1 up to 2.5 A, P2 up to 0.5 A for a compatible ONT, then both together. Repeat on mains, on a partly discharged battery and after restoring power. The project target at the plug is 11.7–12.3 V. Observe tighter manufacturer limits where applicable. Check transients with an oscilloscope. Do not connect devices if polarity or voltage is wrong.
 2. **Thermal test.** Run under load while charging for an hour with the cover closed. The installer should compare enclosure, fuse holder, terminal and plug temperatures with their ratings. Stop if there is unusual odour, deformation or overheating.
 3. **At home.** Connect a laptop by Ethernet. On Windows use `ipconfig` to find the default gateway and run `ping -t GATEWAY_ADDRESS` with that address. Cycle mains ten times using the normal external switch. Check router uptime and ONT status after each cycle. End ping with Ctrl+C.
 4. **Endurance.** Start full. Until the ONT arrives the installer can simulate 5 W with a separate 0.42 A load at 12 V. Require five hours of typical traffic with no reboots. Check automatic charging on mains return. If gateway pings stay stable but internet access drops, check the ONT and provider separately.
 
+**Measure the load.** Have the installer fit a correctly rated DC energy meter in each 12 V branch, preserving polarity. Add the Wh recorded on both branches over the same interval and divide by elapsed hours. For example, 6 and 2.5 Wh in 30 minutes give (6 + 2.5) / 0.5 = 17 W. A mains meter includes UPS losses and charging energy, so leave that reading out of the device load calculation.
+
 | Test record | Result |
 |---|---|
-| Date, battery and actual load | |
+| Date, battery, ONT fitted / simulated / absent | |
+| Time interval, Wh on P1 / P2, combined average watts | |
 | F1 / F2 / battery protection, type and rating | |
-| P1 and P2 polarity and minimum / maximum voltage | |
+| P1 polarity and min / max voltage on mains and battery | |
+| P2 polarity and min / max voltage on mains and battery | |
 | Peak temperature and location | |
-| Reboots in ten cycles and five hours | |
+| Reboots during ten cycles / hours off-grid / interruptions | |
 | Charge current under load and refill time | |
+
+**Accept the build** once it passes voltage, temperature and transfer checks, runs five hours without rebooting, and resumes charging automatically. The result applies only to the tested configuration. Repeat the test when the actual ONT arrives.
+
+<a name="metal"></a>
 
 ## Metal enclosure option
 
 The [Trinix PSU-1210LED(M)][trinix] needs a different layout. Its [manual, pp. 2–4][manual] specifies 14.4 V on mains in LiFePO₄ mode, and battery voltage during outages. Connect F1 and F2 **after** a verified 12 V buck-boost regulator. Have the installer check its input protection separately.
 
-- The 2 A charger is at the low end of the 10 Ah pack’s recommendation. The 15 Ah pack lists 3–7 A. Confirm compatibility at 2 A before ordering.
+- Allow ₴2,768 for the UPS, ₴1,960 for the 10 Ah pack, ₴819 for the regulator and roughly ₴450 for mounting and electrical supplies. Total about ₴6,000 before installation and delivery.
+- The 2 A charger is at the low end of the 10 Ah pack’s recommendation. Charging from 20% to 90% takes at least 3 h 30 min at this current. The 15 Ah pack lists 3–7 A. Confirm compatibility at 2 A before ordering.
 - Make cardboard mock-ups of the 151 × 65 × 94 mm pack and [74 × 74 × 32 mm converter][reg]. Their combined thickness of 97 mm exceeds the 90 mm external depth. Check separate mounting space, cable clearance and airflow. Keep the converter off the battery.
 - Agree on the layout with the supplier. Have the electrician check [protective bonding][pe], edge and entry protection, and repeat the load tests. Choose a different enclosure if clearance is insufficient.
 

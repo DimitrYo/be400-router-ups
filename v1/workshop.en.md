@@ -16,6 +16,8 @@ The [desktop enclosure](assets/inside.png) measures 680 × 300 × 200 mm in the 
 
 These items detail the cabinet allowance in the [V1 budget](README.en.md). Ask for separate fabrication, finishing and installation charges. The base budget already includes the DIN and DC boxes.
 
+**Ready-made wall cabinet.** The [VAGO ЩМП-60.60.20 steel cabinet](https://electrik.kiev.ua/uk/product/vago-12006620p) measures 600 × 600 × 200 mm with a mounting plate. Allow roughly ₴4,429 for the cabinet alone. Arrange the DIN and DC boxes side by side above a dedicated load-bearing battery shelf, with the ports in the fixed bottom wall. Check wall, fastener and shelf load ratings. This alternative has a separate cost and hole layout.
+
 ## 2. Fit the front panel
 
 [A4 template at 1:1](assets/panel-fit.svg) · [STL mock-up](assets/insert-blank.stl) · [DXF blank](assets/insert-blank.dxf) · [DXF generator](panel.py)
@@ -39,7 +41,9 @@ These items detail the cabinet allowance in the [V1 budget](README.en.md). Ask f
 > [!WARNING]
 > An electrician handles installation, [protective bonding verification](https://www.rittal.com/imf/none/3_8078/1301000_Protective_conductor_brochure_EN/) and load testing. For mechanical work, isolate mains, disconnect the battery, cover its terminals and remove electronics before drilling. Clear chips and burrs before assembly.
 
-In the [DC diagram](../assets/wiring.svg), FB protects the battery lead, FL the converter input, and FR and FO the individual output branches. Record each fuse series, current rating, DC voltage rating and interrupt rating. Check the [lithium battery fuse selection criteria](https://www.victronenergy.com/media/pg/The_Wiring_Unlimited_book/en/dc-wiring.html). Obtain the prospective battery fault current from the supplier before acceptance if unknown.
+In the [DC diagram](assets/wiring.svg), FB protects the battery lead, FL the converter input, and FR and FO the individual output branches. Record each fuse series, current rating, DC voltage rating and interrupt rating. Check the [lithium battery fuse selection criteria](https://www.victronenergy.com/media/pg/The_Wiring_Unlimited_book/en/dc-wiring.html). Obtain the prospective battery fault current from the supplier before acceptance if unknown.
+
+**Bench test before connecting the router.** Use a current-limited bench supply to test the DC/DC input at 11.2, 12, 12.8 and 14.4 V. Check polarity, ripple and transients at the far plug at startup and during load changes. Simulate low-voltage recovery on the bench to avoid deep discharge.
 
 | Test | Acceptance check | Result |
 |---|---|---|
@@ -49,5 +53,7 @@ In the [DC diagram](../assets/wiring.svg), FB protects the battery lead, FL the 
 | Heat | Charge under load with the lid fitted. After one hour record ambient and maximum converter, holder and contact temperatures. Continue until stable within component ratings | ___ °C |
 | Transfer and endurance | Ten transfers including partial charge, then at least five hours of normal operation from full. Zero reboots according to device uptime | ___ h / ___ Wh |
 | Recovery | Automatic charging resumes. Record net battery charging current under load and refill time | ___ A / ___ h |
+
+**Expansion margin.** Delivering 12 V × (2.5 + 0.5) A = 36 W at 11.2 V input and 90% efficiency requires about 3.6 A at the converter input. Adding the full 5 A switch load brings total output to 96 W and input to 9.5 A. This exceeds the provisional 5 A FL rating. The camera estimate used for runtime cannot establish a safe connector rating. Verify the entire branch including AUX before adding the switch or specify a dedicated lead.
 
 Reassess ratings and protection before adding PoE. Mark AUX **12 V DC** only after the branch is tested. Until then, leave the position closed.
