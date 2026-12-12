@@ -1,12 +1,14 @@
 # V1 · 256 Wh UPS in one enclosure
 
-[← All versions](../README.en.md) · [Українська](README.md) · **English** · [Lower-cost V2](../v2/README.en.md)
+[← All versions](../README.en.md) · [Українська](README.md) · **English** · [V2](../v2/README.en.md) · [3D-printed V3](../v3/README.en.md)
 
 ![White V1 desktop enclosure with lower 12 V panel](assets/hero.png)
 
 **Choose V1 for long outages and a future PoE camera.** Estimated runtime is about 15 hours for the router at 12 W and nearly 11 hours with a 5 W ONT. The battery, UPS, converter and internal wiring sit behind one cover. Only the mains lead and power leads to the devices leave the cabinet.
 
 [Download the GLB model](assets/v1.glb) · [Inside view](assets/inside.png) · [Port panel](assets/ports.svg) · [12 V diagram](../assets/wiring.svg)
+
+**For the workshop** — [materials, fasteners and acceptance tests](workshop.en.md) · [A4 template](assets/panel-fit.svg) · [DXF blank](assets/insert-blank.dxf) · [STL mock-up](assets/insert-blank.stl).
 
 **Enclosed build budget.** Base parts cost about ₴8,369. Reserve an additional ₴2,000–3,500 for the desktop version shown, bringing the router-only estimate to **₴10,369–11,869** before delivery and electrician's labour. Get a fabrication quote before ordering. The table below shows base prices without the outer cabinet.
 

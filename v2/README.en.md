@@ -1,4 +1,4 @@
-[← All versions](../README.en.md) · [Українська](README.md) · **English**
+[← All versions](../README.en.md) · [Українська](README.md) · **English** · [Budget V3](../v3/README.en.md)
 
 # V2 · Single-box UPS
 
@@ -6,7 +6,7 @@
 
 ![V2 with and without the cover. Supply above the battery with separate cable exits](assets/compact.png)
 
-[Blender model](assets/compact.glb) · [Actual enclosure][case] · [Interior photo][inside]
+[Installation and test sheet](CHECKLIST.en.md) · [12 V diagram](assets/dc.svg) · [Blender model](assets/compact.glb) · [Interior photo][inside]
 
 The render shows two views of one unit. The lettering, guards and glands illustrate a possible finish. Use the actual hardware and manual to locate mounting holes and terminals.
 
@@ -56,6 +56,10 @@ Photos by Digital Energy. Prices as of 12 December 2026 exclude installation, to
 > [!WARNING]
 > The 230 V terminals sit near the 12 V output. Have the supplier or a qualified electrician assemble the unit. Isolate mains and disconnect the battery before modifications. The battery terminals remain live during outages.
 
+![Separate branches from the regulated DE1260 output to the BE400 and an optional ONT](assets/dc.svg)
+
+**F1 and F2** are positive branch fuses. **P1 and P2** mark the cable ends where voltage is measured. Solid dots indicate junctions. Dashed lines show the future ONT branch. This diagram covers the 12 V output only. Check each plug's polarity against that device's original adapter.
+
 1. **Check the plug.** [The BE400 requires 12 V DC, 2.5 A][router]. Verify the label, polarity, bore, outer diameter and insertion length of the original plug. Keep the stock cable intact. Borrow calipers and a multimeter if needed.
 2. **Plan the installation.** Have the installer check clearance including terminals, secure the pack and insulate the contacts. Route mains and low-voltage cables separately with strain relief. The lid must close without pressing on the leads. Keep the side vents clear.
 3. **Separate the branches.** Have the installer verify protection near battery positive per the UPS manual. Feed each device with its own protected pair from the regulated output. Check wire size, inrush and fuse interrupt rating. Never power the router from the battery terminals.
@@ -63,11 +67,7 @@ Photos by Digital Energy. Prices as of 12 December 2026 exclude installation, to
 5. **Mount the completed unit.** Choose a dry spot near the router and use the manufacturer's mounting instructions. After the tests, unplug the original adapter and connect the BE400 to the new supply. Never charge below 0 °C.
 6. **Verify uptime.** With the cover closed, cycle mains ten times using the normal external switch. Check router uptime and ping the local gateway. Then run for 5–6 hours off-grid under typical load. Record runtime, reboots and refill time after power returns. Stop if the enclosure overheats or you notice unusual odours.
 
-```text
-DE1260 · 12 V output
-  ├── protected pair 1 → BE400
-  └── protected pair 2 → 12 V ONT (future)
-```
+Give the installer the [fit checklist, cable selection examples and test log](CHECKLIST.en.md).
 
 **While waiting for the ONT**, ask the installer to simulate a 5 W load on the second output. Check the actual terminal's voltage and plug before connecting it. A 5 or 9 V ONT needs a separate converter. Connect ONT Ethernet to WAN. Target five hours or more without a reboot. Repeat the test after changes. For heavier PoE loads see [V1](../v1/README.en.md).
 

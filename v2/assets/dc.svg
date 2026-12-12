@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="392" viewBox="0 0 1080 392" role="img" aria-labelledby="title desc">
+  <title id="title">V2 · DE1260 · 12 V DC</title>
+  <desc id="desc">Regulated DC output only. The BE400 and optional 12 V ONT have separate positive fuses and separate return wires. Only dots mark junctions. Mains and battery wiring omitted.</desc>
+  <style>
+    text{font:600 22px Arial,sans-serif;fill:#173348;text-anchor:middle}
+    .b{font-size:28px;font-weight:700}.s{font-size:19px}.teal{fill:#006962}
+    .p{fill:#bb392f}.m{fill:#21455f}.case{fill:white;stroke:#acbfca;stroke-width:2}
+    .wire{stroke-width:5;fill:none;stroke-linejoin:round;stroke-linecap:round}
+    .plus{stroke:#bb392f}.minus{stroke:#21455f}.later{stroke-dasharray:10 9}
+    .fuse{fill:#fff2cf;stroke:#b57717;stroke-width:2}
+  </style>
+  <rect width="1080" height="392" fill="#f2f7fa" rx="18"/>
+  <rect x="28" y="33" width="249" height="326" rx="16" class="case"/>
+  <text x="152" y="84" class="b">DE1260</text>
+  <text x="152" y="120" class="teal">12 V DC</text>
+  <path d="M58 146H246" stroke="#c9d9e1" stroke-width="2"/>
+  <rect x="66" y="184" width="117" height="96" rx="10" fill="#e1f2ee"/>
+  <path d="M84 207H165M84 227H103M115 227H134M146 227H165" stroke="#00766d" stroke-width="5"/>
+  <text x="125" y="261" class="teal">60 W</text>
+  <text x="242" y="186" class="p b">+</text>
+  <text x="242" y="310" class="m b">−</text>
+  <rect x="817" y="33" width="235" height="146" rx="16" class="case"/>
+  <rect x="817" y="213" width="235" height="146" rx="16" class="case later"/>
+  <text x="848" y="85" class="p b">+</text><text x="848" y="146" class="m b">−</text>
+  <text x="848" y="265" class="p b">+</text><text x="848" y="310" class="m b">−</text>
+  <text x="954" y="98" class="b teal">BE400</text><text x="954" y="137">12 V · 2.5 A</text>
+  <text x="954" y="278" class="b teal">ONT*</text><text x="954" y="317">12 V · 0.5 A</text>
+  <path class="wire plus" d="M277 178H386V77H817"/>
+  <path class="wire plus later" d="M386 178V257H817"/>
+  <path class="wire minus" d="M277 302H484V138H817"/>
+  <path d="M484 229V279" stroke="#f2f7fa" stroke-width="19"/>
+  <path class="wire minus" d="M484 226V282"/>
+  <path class="wire minus later" d="M484 302H817"/>
+  <circle cx="386" cy="178" r="9" class="p"/><circle cx="484" cy="302" r="9" class="m"/>
+  <rect x="553" y="55" width="123" height="44" rx="9" class="fuse"/><text x="615" y="85">F1</text>
+  <rect x="553" y="235" width="123" height="44" rx="9" class="fuse"/><text x="615" y="265">F2</text>
+  <text x="751" y="53" class="s">P1</text><text x="751" y="233" class="s">P2</text>
+  <g fill="#fff" stroke-width="4">
+    <circle cx="751" cy="77" r="8" class="plus"/><circle cx="751" cy="138" r="8" class="minus"/>
+    <circle cx="751" cy="257" r="8" class="plus"/><circle cx="751" cy="302" r="8" class="minus"/>
+  </g>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="55mm" height="27mm" viewBox="0 0 550 270">
+  <title>V3 · DC UPS · 55 × 27 mm</title>
+  <rect width="550" height="270" fill="#183044"/>
+  <g font-family="Arial,sans-serif" font-weight="700" fill="white" text-anchor="middle">
+    <text x="117" y="168" font-size="106">V3</text>
+    <rect x="229" y="66" width="5" height="138" fill="#00af9d"/>
+    <text x="388" y="122" font-size="56">DC UPS</text>
+    <text x="388" y="191" font-size="47" fill="#42d3c7">12 V</text>
+  </g>
+</svg>

@@ -2,21 +2,22 @@
 
 [Українська](README.md) · **English**
 
-Two 12 V backup designs targeting at least five hours without a reboot. For a home fibre connection, I’d choose **V2 with the 15 Ah battery**. It gives the router and optical network terminal (ONT) room to draw more power than expected.
+Three backup designs targeting **five hours without a reboot**. With a ₴3,000 budget and a home 3D printer, start with [V3](v3/README.en.md). For short charging windows between outages, choose [V2](v2/README.en.md).
 
-| [V2 · Compact wall unit](v2/README.en.md) | [V1 · Modular UPS with dedicated ports](v1/README.en.md) |
-|:---|:---|
-| [![V2 exterior and interior](v2/assets/compact.png)](v2/README.en.md) | [![V1 in one enclosure](v1/assets/hero.png)](v1/README.en.md) |
-| Stock enclosure with integrated charger and replaceable battery. | Metal cabinet, separate outputs and a PoE upgrade plan. |
-| **₴4,100** for the 10 Ah router build. | **₴8,369** for basic router parts. From **₴10,369** with the cabinet shown. |
-| [Parts, installation and 3D model →](v2/README.en.md) | [Wiring, enclosure and ports →](v1/README.en.md) |
+| [V3 · Printed case](v3/README.en.md) | [V2 · Stock enclosure](v2/README.en.md) | [V1 · Modular system](v1/README.en.md) |
+|:---|:---|:---|
+| [![V3](v3/assets/hero.png)](v3/README.en.md) | [![V2](v2/assets/compact.png)](v2/README.en.md) | [![V1](v1/assets/hero.png)](v1/README.en.md) |
+| From **₴2,375**. Up to 0.5 A charging. Requires voltage checks. | From **₴4,100**. Wall enclosure with up to 5 A charging. | From **₴8,369** before the outer cabinet. Up to 6 A charging and a PoE upgrade plan. |
+| [Print and assemble →](v3/README.en.md) | [Commissioning sheet →](v2/CHECKLIST.en.md) | [Workshop guide →](v1/workshop.en.md) |
 
-### Router plus ONT
+### Router and fibre terminal runtime
 
-| Build | Estimated cost | Runtime at 17 W |
-|---|---:|---:|
-| [V2 · 10 Ah](v2/README.en.md) | ₴4,262 | 5.5 h |
-| [V2 · 15 Ah](v2/README.en.md) | ₴5,062 | 8.1 h |
-| [V1 · 20 Ah in one cabinet](v1/README.en.md) | ₴10,531–12,031 | 10.9 h |
+| Build including ONT lead | Estimated cost | Router at 12 W | Router + ONT at 17 W |
+|---|---:|---:|---:|
+| [V3 · 10 Ah](v3/README.en.md) | ₴2,375 | 6.4 h | 4.6 h |
+| [V3 · 15 Ah](v3/README.en.md) | ₴2,990 | 9.6 h | 6.9 h |
+| [V2 · 10 Ah](v2/README.en.md) | ₴4,262 | 7.6 h | 5.5 h |
+| [V2 · 15 Ah](v2/README.en.md) | ₴5,062 | 11.3 h | 8.1 h |
+| [V1 · 20 Ah in one cabinet](v1/README.en.md) | ₴10,531–12,031 | 15.2 h | 10.9 h |
 
-Estimates assume a fresh battery, 12 W router and 5 W ONT. Neither design has been bench-tested. Prices exclude labour, delivery and network devices. 3D printing is optional. Have an electrician handle 230 V installation.
+Estimates assume a fresh battery. The designs have yet to be bench-tested. Prices exclude delivery, network equipment and electronics installation. V3 assumes printing from existing PETG and confirmation of protected battery pricing before ordering. Have an electrician handle mains wiring in V1 and V2.

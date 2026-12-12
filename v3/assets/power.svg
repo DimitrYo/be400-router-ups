@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="380" viewBox="0 0 1060 380" role="img">
+<title>V3 · DC UPS</title>
+<desc>12 V external supply to IN. Protected battery to BAT through FB on positive. Separate FR and FO fuses on positive leads from OUT. The ONT is optional.</desc>
+<style>text{font:600 20px Arial,sans-serif;fill:#183044;text-anchor:middle}.b{font-size:25px;fill:#006962}.s{font-size:17px}.p{fill:#b43d36}.line{stroke:#183044;stroke-width:4;fill:none}.pos{stroke:#c03e39}.box{stroke:#aec5cc;stroke-width:2;fill:white}.f{fill:#ffedcc;stroke:#b47715;stroke-width:2}</style>
+<rect width="1060" height="380" rx="18" fill="#f0f6f7"/>
+<rect class="box" x="22" y="24" width="220" height="125" rx="12"/>
+<text class="b" x="132" y="64">AC / DC</text><text x="132" y="109">12 V · 5 A</text>
+<rect class="box" x="22" y="226" width="220" height="130" rx="12"/>
+<text class="b" x="132" y="267">3S + BMS</text><text x="132" y="300">10.8 V · Li-ion</text><text class="s" x="132" y="327">12.6 V max</text>
+<rect class="box" x="375" y="24" width="235" height="332" rx="12"/>
+<text class="b" x="492" y="65">ASC285</text>
+<text class="p" x="418" y="98">IN +</text><text x="418" y="133">IN −</text>
+<text class="p" x="418" y="276">B +</text><text x="418" y="311">B −</text>
+<text class="p" x="558" y="164">OUT +</text><text x="558" y="202">OUT −</text>
+<text class="s" x="493" y="239">36 W max</text>
+<path class="line pos" d="M242 91H375 M242 269H375 M610 157H666V72H834"/>
+<path class="line" d="M242 126H375 M242 304H375 M610 195H709V117H834"/>
+<path class="line pos" stroke-dasharray="9 6" d="M666 157V263H834"/>
+<path class="line" stroke-dasharray="9 6" d="M709 195V308H834"/>
+<path d="M651 195H682" stroke="#f0f6f7" stroke-width="13"/>
+<path d="M648 195H685" class="line"/>
+<circle cx="666" cy="157" r="7" fill="#c03e39"/><circle cx="709" cy="195" r="7" fill="#183044"/>
+<rect x="278" y="249" width="60" height="40" rx="6" class="f"/><text x="308" y="276">FB</text>
+<rect x="746" y="52" width="60" height="40" rx="6" class="f"/><text x="776" y="79">FR</text>
+<rect x="746" y="243" width="60" height="40" rx="6" class="f"/><text x="776" y="270">FO</text>
+<rect class="box" x="834" y="24" width="202" height="135" rx="12"/>
+<text class="b" x="935" y="83">BE400</text><text x="935" y="119">12 V · 2.5 A</text>
+<rect class="box" x="834" y="218" width="202" height="138" rx="12" stroke-dasharray="8 6"/>
+<text class="b" x="935" y="276">ONT*</text><text x="935" y="310">12 V · 0.5 A</text>
+</svg>
