@@ -1,0 +1,7 @@
+﻿References,Fit_qty,Part,Pitch_mm,Mounting,Source
+J1 J2 J3 J4,4,KF301-2P,5.08,Wire entries face out. J1 faces top. Check pin diagonal against 1.5 mm finished holes.,https://myproject.com.ua/kf301-2p-3p-4p-5p-6p-klemna-kolodka-klemmnyky-300v-16a.html
+F1,1,Littelfuse RUEF400,5.08,Radial PTC. Verify lead forming and body clearance.,https://prom.ua/ua/p3197975877-ruef400-predohranitel-polimernyj.html
+F2,1,Littelfuse 30R135UU,5.08,Radial PTC. Fit one only.,https://www.rcscomponents.kiev.ua/product/zapobizhnyk-shcho-samovidnovliuietsia-30r135uu_160384.html
+F3,1,Littelfuse RUEF600,10.16,Radial PTC. Verify lead forming and body clearance.,https://prom.ua/ua/p3197980567-ruef600-predohranitel-polimernyj.html
+R1 R2 R3,3,3.3 kOhm 0.25 W,10.16,Axial,https://voron.ua/uk/catalog/001666--rezistor_33k_025w_cfr_5
+D1 D2 D3,3,Green LED 3 mm,2.54,Cathode K to square pad,https://www.mini-tech.com.ua/ua/3mm-led-green

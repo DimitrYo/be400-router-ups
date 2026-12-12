@@ -8,13 +8,13 @@ The goal is **five hours without a reboot**. At 12 W for the router and an assum
 
 **Start with a [ready-made UPS](#ready)** if the seller can confirm five hours at 17 W, sufficient current for both devices and seamless switchover. Check how long it takes to recharge while keeping both devices online.
 
-**Build from modules** to choose the battery, charging speed and number of protected outputs. For example, the SEVEN kit gives an estimated 4.4 h at 17 W. [V2 with 10 Ah](v2/README.en.md) gives 5.5 h for ₴679 more including estimated delivery, before labour. [None of these builds needs a custom PCB](#rev-a).
+**Build from modules** to choose the battery, charging speed and number of protected outputs. For example, the SEVEN kit gives an estimated 4.4 h at 17 W. [V2 with 10 Ah](v2/README.en.md) gives 5.5 h for ₴679 more including estimated delivery, before labour. V1–V3 use off-the-shelf modules. [V4](v4/README.en.md) adds a custom distribution board.
 
-| [V3 · Printed case](v3/README.en.md) | [V2 · Stock enclosure](v2/README.en.md) | [V1 · Modular system](v1/README.en.md) |
-|:---|:---|:---|
-| [![V3](v3/assets/hero.png)](v3/README.en.md) | [![V2](v2/assets/compact.png)](v2/README.en.md) | [![V1](v1/assets/hero.png)](v1/README.en.md) |
-| **Budget build** · From ₴2,375 in parts. Check the output voltage. Slow 0.5 A charging. | **Router + ONT** · From ₴4,100 in parts. Up to 5 A charging for short windows between outages. | **Future PoE switch** · From ₴8,369 before the outer cabinet. Up to 6 A charging. |
-| [Print and assemble →](v3/README.en.md) | [Commissioning sheet →](v2/CHECKLIST.en.md) | [Workshop guide →](v1/workshop.en.md) |
+| [V3 · Printed case](v3/README.en.md) | [V2 · Stock enclosure](v2/README.en.md) | [V1 · Modular system](v1/README.en.md) | [V4 · Custom PCB](v4/README.en.md) |
+|:---|:---|:---| :--- |
+| [![V3](v3/assets/hero.png)](v3/README.en.md) | [![V2](v2/assets/compact.png)](v2/README.en.md) | [![V1](v1/assets/hero.png)](v1/README.en.md) | [![V4 Rev A](v4/board.svg)](v4/README.en.md) |
+| **Budget build** · From ₴2,375 in parts. Check the output voltage. Slow 0.5 A charging. | **Router + ONT** · From ₴4,100 in parts. Up to 5 A charging for short windows between outages. | **Future PoE switch** · From ₴8,369 before the outer cabinet. Up to 6 A charging. | **KiCad project** · About ₴1,415 delivered for the board and parts. |
+| [Print and assemble →](v3/README.en.md) | [Commissioning sheet →](v2/CHECKLIST.en.md) | [Workshop guide →](v1/workshop.en.md) | [Build in Ukraine →](v4/README.en.md) |
 
 ## Cost in Ukraine and estimated runtime
 
@@ -25,6 +25,11 @@ The goal is **five hours without a reboot**. At 12 W for the router and an assum
 | [V2 · 10 Ah](v2/README.en.md) | ₴4,262 | ₴160 | **₴4,422** | 7.6 h | 5.5 h |
 | [V2 · 15 Ah](v2/README.en.md) | ₴5,062 | ₴160 | **₴5,222** | 11.3 h | 8.1 h |
 | [V1 · 20 Ah in one cabinet](v1/README.en.md) | ₴10,531–12,031 | ₴270 | **₴10,801–12,301** | 15.2 h | 10.9 h |
+| [V4 · 30 Ah, PoE switch off](v4/README.en.md) | ₴14,189 | ₴565 | **₴14,754** | 22.8 h | 16.4 h |
+
+<a name="rev-a"></a>
+
+**[V4 · Rev A](v4/README.en.md)** is a worked example of designing a 12 V distribution board from scratch. The full price includes a 30 Ah battery and a PoE switch. Disconnect the switch for the comparison above. With the switch and one 8 W PoE device, the 17 W setup should run for about **9.7 h**. For one router and ONT, V2 is simpler.
 
 **₴3,000 limit.** V3 with 15 Ah leaves ₴10 for shipping. With the allowance above, it exceeds the budget by ₴190. The 10 Ah build fits, but falls short of five hours at 17 W.
 
@@ -49,15 +54,3 @@ Sellers listed these products in stock on 12 December 2026. Prices include a sep
 On 12 December 2026, [Nova Poshta’s intercity branch rates](https://novaposhta.ua/send/from-branch/) were ₴90 up to 2 kg and ₴135 up to 10 kg per parcel. We rounded up for declared value. Confirm chargeable weight, battery acceptance and the final fee with each shop. We assume prepayment, local pickup of small parts and the steel case, and no extra packing or courier fees. Replace the allowance once per parcel. Free pickup of all items brings the total back to parts cost.
 
 </details>
-
-<a name="rev-a"></a>
-
-## What is Rev A? Is a fully custom UPS worth it?
-
-[Rev A](https://github.com/DimitrYo/be400-router-ups/blob/2d78bb085dd623b9a298d8e5e77ca813cfc24053/output/front.svg) is the first revision of a **12 V distribution board**. It routes regulated power to the router, ONT and external PoE switch, with an indicator for each branch. Separate modules handle charging, switchover, voltage regulation and PoE.
-
-**For one BE400 and ONT, choose [V2](v2/README.en.md).** Designing the power electronics from scratch adds development and testing costs. The Rev A board alone adds no runtime or charging speed. It may be worth making for a batch of identical enclosures with fixed terminal and indicator positions.
-
-The [archived budget](https://github.com/DimitrYo/be400-router-ups/blob/2d78bb085dd623b9a298d8e5e77ca813cfc24053/parts-UA.csv) allows **₴1,230.02** for the board and parts, including ₴650 for fabrication and a minimum order adjustment. **₴13,658.74** covers the whole 30 Ah system with a PoE switch, before delivery, tools and labour. The KiCad checks passed. The hardware remains untested.
-
-[Download the Rev A design, parts list and test plan (ZIP)](archive/BE400-RevA.zip)
